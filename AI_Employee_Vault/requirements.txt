@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # AI Employee - Bronze Tier Dependencies
 # Install with: pip install -r requirements.txt
 
@@ -12,10 +13,19 @@
 
 # For WhatsApp watcher (requires Playwright)
 # playwright>=1.40.0
+=======
+# AI Employee - Gold Tier Dependencies
+# Install with: pip install -r requirements.txt
+
+# ===========================================
+# Core Dependencies (All Tiers)
+# ===========================================
+>>>>>>> Stashed changes
 
 # For MCP servers (Silver/Gold tier)
 # @modelcontextprotocol/sdk (Node.js package)
 
+<<<<<<< Updated upstream
 # For production deployment (Platinum tier)
 # pm2 (Node.js process manager)
 # requests>=2.31.0       # HTTP requests for API calls
@@ -24,3 +34,70 @@
 # pytest>=7.0.0          # Testing
 # black>=23.0.0          # Code formatting
 # flake8>=6.0.0          # Linting
+=======
+# Scheduling (cross-platform)
+APScheduler>=3.10.0
+
+# ===========================================
+# Silver Tier Dependencies
+# ===========================================
+
+# Gmail API (for Gmail Watcher and Email MCP)
+google-api-python-client>=2.100.0
+google-auth-httplib2>=0.1.0
+google-auth-oauthlib>=0.7.0
+
+# ===========================================
+# Gold Tier Dependencies
+# ===========================================
+
+# Odoo Integration (Docker not included - install Docker Desktop separately)
+# Docker Compose handles Odoo setup
+
+# Facebook/Instagram Integration
+requests>=2.31.0  # HTTP client for Meta Graph API
+python-dotenv>=1.0.0  # Load .env files
+
+# Audit Logging (built-in, no extra deps)
+# Uses standard library: json, logging, pathlib
+
+# Ralph Wiggum Loop (built-in, no extra deps)
+# Uses standard library: subprocess, json, pathlib
+
+# ===========================================
+# Optional: Advanced Features
+# ===========================================
+
+# Playwright for browser automation (LinkedIn, WhatsApp Web)
+# playwright>=1.40.0
+
+# PostgreSQL driver (if connecting directly to Odoo DB)
+# psycopg2-binary>=2.9.0
+
+# ===========================================
+# Development Utilities
+# ===========================================
+
+# pytest>=7.0.0                # Testing
+# black>=23.0.0                # Code formatting
+# flake8>=6.0.0                # Linting
+
+# ===========================================
+# Installation Commands
+# ===========================================
+#
+# Bronze Tier (minimum):
+#   pip install mcp
+#
+# Silver Tier:
+#   pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib mcp APScheduler
+#
+# Gold Tier (full):
+#   pip install -r requirements.txt
+#
+# After installation:
+#   1. Install Docker Desktop for Odoo
+#   2. Run: docker-compose up -d (in /odoo directory)
+#   3. Configure credentials in .env file
+
+>>>>>>> Stashed changes

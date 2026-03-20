@@ -1,4 +1,5 @@
 """
+<<<<<<< Updated upstream
 Orchestrator - Master process for the AI Employee.
 
 This script:
@@ -6,16 +7,43 @@ This script:
 2. Triggers Qwen Code to process pending items
 3. Updates the Dashboard.md with current status
 4. Manages the overall workflow
+=======
+Orchestrator - Master process for the AI Employee (Gold Tier).
+
+This script:
+1. Monitors the Needs_Action folder for new items
+2. Triggers Qwen Code to process pending items with Ralph Wiggum loop
+3. Creates Plan.md for complex tasks
+4. Manages HITL approval workflow
+5. Updates the Dashboard.md with current status
+6. Executes approved actions via MCP servers
+7. Comprehensive audit logging
+8. Weekly CEO Briefing generation
+>>>>>>> Stashed changes
 
 Usage:
-    python orchestrator.py /path/to/vault
+    python orchestrator.py /path/to/vault [--continuous] [--interval SECONDS]
 """
 
 import sys
 import subprocess
+import json
+import logging
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 import re
+from typing import Dict, List, Any, Optional
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('orchestrator.log'),
+        logging.StreamHandler()
+    ]
+)
+logger = logging.getLogger(__name__)
 
 
 class Orchestrator:

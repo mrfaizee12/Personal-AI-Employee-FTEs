@@ -1,0 +1,21 @@
+# Odoo Docker volumes
+odoo-web-data/
+odoo-db-data/
+
+# Odoo configuration with credentials
+odoo.conf.local
+
+# Logs
+*.log
+
+# Session files
+*.session
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment files (create .env from .env.example)
+.env
